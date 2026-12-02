@@ -1,0 +1,10 @@
+c'est un projet de gestion de restauration qui gere les commandes.
+Les collaborateurs et leurs roles sont :
+-LEAD:Diallo Nafissatou
+role:creer les fichiers admin.html et index.html puis invitent les collaborateurs a les modifier et a les completer.je traveille sur la branche developpeur
+-Assale Epiphanie
+role:creer le dossier css dans lequel elle va creer le fichier style.css et travaille sur la branche phany-design
+-Ishod Kenania
+role:cree les fichiers js ,les integre dans les pages html et travaille sur la branmche js/developpeur
+-Bailou Ousmane
+role:creer le fichier php,les integrer dans les pages html et travaille sur la branche php/developpeur
