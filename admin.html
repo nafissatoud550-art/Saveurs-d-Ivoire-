@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration – Saveurs d'Ivoire</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= ESPACE ADMIN ================= -->
+  <div id="admin">
+
+    <!-- Connexion -->
+    <div id="admin-login" class="center-page hidden">
+      <form id="login-form" class="order-box login">
+        <h2>Administration</h2>
+        <p id="login-err" class="err"></p>
+        <input type="text" name="user" placeholder="Identifiant" required autocomplete="username">
+        <input type="password" name="pass" placeholder="Mot de passe" required autocomplete="current-password">
+        <button type="submit" class="btn btn-fill">SE CONNECTER</button>
+        <p><a href="index.html" class="back">← Retour au site</a></p>
+      </form>
+    </div>
+
+    <!-- Tableau de bord -->
+    <div id="admin-dashboard" class="hidden">
+      <header class="nav">
+        <a href="index.html" class="logo">Saveurs</a>
+        <button type="button" id="logout" class="order-link linkbtn">DÉCONNEXION</button>
+      </header>
+      <main class="section admin">
+        <h2>Tableau de bord</h2>
+        <p class="total" id="stats"></p>
+
+        <h3>Commandes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>N°</th><th>Date</th><th>Client</th><th>Articles</th><th>Total</th><th>Statut</th></tr></thead>
+            <tbody id="table-commandes"></tbody>
+          </table>
+        </div>
+
+        <h3>Plats</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Disponible</th><th></th></tr></thead>
+            <tbody id="table-plats"></tbody>
+          </table>
+        </div>
+
+        <h3>Ajouter un plat</h3>
+        <form id="plat-form" class="order-box">
+          <input type="text" name="nom" placeholder="Nom" required>
+          <input type="text" name="description" placeholder="Description">
+          <input type="number" name="prix" placeholder="Prix (FCFA)" min="0" required>
+          <input type="text" name="categorie" placeholder="Catégorie (Plat, Entrée, Dessert, Boisson)" required>
+          <button type="submit" class="btn btn-fill">AJOUTER</button>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
