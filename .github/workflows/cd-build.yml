@@ -1,0 +1,32 @@
+name: CD - Build du projet sur master
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  verify-before-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Configurer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+
+      - name: Verifier la syntaxe et les tests
+        run: |
+          find . -name "*.php" -exec php -l {} \;
+          php tests/run.php
+
+  build:
+    needs: verify-before-build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Construire l'image Docker du projet
+        run: docker build -t saveurs-ivoire:latest .
