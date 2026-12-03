@@ -1,0 +1,47 @@
+name: CI Pipeline - Saveurs d'Ivoire
+
+on:
+  push:
+    branches: [master, developpeur]
+  pull_request:
+    branches: [master]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Configurer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+
+      - name: Vérifier la syntaxe PHP (Lint)
+        run: find . -name "*.php" -exec php -l {} \;
+
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Configurer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+
+      - name: Exécuter les tests
+        run: php tests/run.php
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Construire le package / l'image Docker du projet
+        run: docker build -t saveurs-ivoire:latest .
