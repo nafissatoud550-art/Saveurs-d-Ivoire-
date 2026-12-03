@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "nom": "Poulet braisé",
+        "description": "Poulet grillé, oignons et piment, servi avec attiéké",
+        "prix": 3500,
+        "categorie": "Plat",
+        "disponible": true
+    },
+    {
+        "id": 2,
+        "nom": "Poisson capitaine",
+        "description": "Capitaine braisé, sauce tomate, banane plantain",
+        "prix": 4500,
+        "categorie": "Plat",
+        "disponible": true
+    },
+    {
+        "id": 3,
+        "nom": "Alloco poulet",
+        "description": "Bananes plantain frites et poulet mariné",
+        "prix": 2500,
+        "categorie": "Plat",
+        "disponible": true
+    },
+    {
+        "id": 4,
+        "nom": "Salade fraîcheur",
+        "description": "Légumes de saison, avocat, vinaigrette maison",
+        "prix": 1500,
+        "categorie": "Entrée",
+        "disponible": true
+    },
+    {
+        "id": 5,
+        "nom": "Gâteau chocolat",
+        "description": "Fondant au chocolat noir",
+        "prix": 1200,
+        "categorie": "Dessert",
+        "disponible": true
+    },
+    {
+        "id": 6,
+        "nom": "Jus de gingembre",
+        "description": "Pressé maison, bien frais",
+        "prix": 500,
+        "categorie": "Boisson",
+        "disponible": true
+    }
+]
